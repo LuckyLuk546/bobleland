@@ -359,7 +359,9 @@ function frame(ms){
 
 /* ---------- Børnesikring: fuld skærm, skærmen slukker ikke, ingen zoom/menuer ---------- */
 let fsOk=true,lock;
-function full(){if(!fsOk||document.fullscreenElement)return;const r=document.documentElement.requestFullscreen;if(!r){fsOk=false;return}try{r.call(document.documentElement,{navigationUI:'hide'}).catch(()=>{fsOk=false})}catch(e){fsOk=false}}
+// Den installerede app er allerede i fuld skærm. Spørger vi igen, viser Android en besked hver gang
+const APP=['fullscreen','standalone'].some(m=>matchMedia(`(display-mode: ${m})`).matches);
+function full(){if(APP||!fsOk||document.fullscreenElement)return;const r=document.documentElement.requestFullscreen;if(!r){fsOk=false;return}try{r.call(document.documentElement,{navigationUI:'hide'}).catch(()=>{fsOk=false})}catch(e){fsOk=false}}
 async function awake(){try{if(!lock||lock.released)lock=await navigator.wakeLock?.request('screen')}catch(e){}}
 back.addEventListener('click',()=>{audio();awake();openMenu()});
 game.addEventListener('pointerdown',e=>{if(!started||e.target.closest('#back'))return;audio();const b=game.getBoundingClientRect();const x=e.clientX-b.left,y=e.clientY-b.top;if(menu)tapMenu(x,y);else if(cur)cur.down(x,y,e.pointerId);else tap(x,y)});
