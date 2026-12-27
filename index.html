@@ -257,7 +257,7 @@ const GAMES=[
  {name:'Godnat, dyr',icon:at(92,-4,.44,ball(100,100,90,90,'#fff6cf','#dccf98')+E(140,70,16,14,'#e9ddaa'))+'<path d="M8 66H24V178H8ZM176 96H192V178H176Z" fill="#a86b3c"/>'+E(58,112,40,22,'#fff')+at(16,38,.74,GUEST.mus.replaceAll('class="eye"','transform="matrix(1 0 0 .14 0 74)"'))+'<path d="M20 124Q100 104 180 124V166H20Z" fill="#5a78e0"/><path d="M20 124Q100 104 180 124V138Q100 118 20 138Z" fill="#fff"/>'+[[56,152],[98,146],[142,152]].map(p=>E(...p,7,7,'#ffd83d')).join('')},
  {name:'Rumraketten',id:'raket',ready:true,icon:at(100,100,1,'<path d="M-20 66Q0 122 20 66Z" fill="#ffb02e"/><path d="M-10 66Q0 98 10 66Z" fill="#fff1a8"/><path d="M-34 24L-62 70L-26 62ZM34 24L62 70L26 62Z" fill="#e5433d"/><path d="M0 -92Q46 -46 32 66H-32Q-46 -46 0 -92Z" fill="#fff"/><path d="M0 -92Q46 -46 32 66H12Q28 -40 0 -92Z" fill="#d8e3f0"/><path d="M0 -92Q24 -68 33 -38H-33Q-24 -68 0 -92Z" fill="#e5433d"/><circle cy="4" r="25" fill="#3a8de0"/><circle cy="4" r="19" fill="#c9f0fb"/>'+at(-17,-15,.17,pet('kat')),24)+[[24,40],[44,150],[176,160]].map(p=>at(p[0]-12,p[1]-12,.12,TREATS[0])).join('')},
  {name:'Vrum!',id:'bil',ready:true,icon:()=>at(100,112,.62,BIL.racer.full('hund'))},
- {name:'Redningsbilerne',icon:()=>at(100,112,.62,BIL.brand.full('kat'))},
+ {name:'Redningsbilerne',id:'redning',ready:true,icon:()=>at(100,112,.62,BIL.brand.full('kat'))},
  {name:'Gravkoen',icon:()=>at(100,112,.62,BIL.grav.full('ko'))}
 ];
 const READY=()=>GAMES.filter(G=>G.ready);
@@ -382,5 +382,6 @@ if(/github\.io$/.test(location.hostname))navigator.serviceWorker?.register('sw.j
 <script src="games/vrum.js"></script>
 <script src="games/taarn.js"></script>
 <script src="games/raket.js"></script>
+<script src="games/redning.js"></script>
 </body>
 </html>
