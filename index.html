@@ -374,7 +374,7 @@ for(const t of['contextmenu','selectstart','dragstart','gesturestart'])addEventL
 addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){ac?.suspend()}else if(started){ac?.resume();awake()}});
 addEventListener('resize',layout);
-layout();[.1,.22,.34,.47,.6,.72,.84,.95,1.05].forEach(newBubble);openMenu();requestAnimationFrame(frame);
+layout();[.1,.22,.34,.47,.6,.72,.84,.95,1.05].forEach(newBubble);game.classList.add('menu');addEventListener('DOMContentLoaded',openMenu);requestAnimationFrame(frame);
 if(/github\.io$/.test(location.hostname))navigator.serviceWorker?.register('sw.js').catch(()=>{});
 </script>
 <script src="games/lib.js"></script>
