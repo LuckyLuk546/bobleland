@@ -15,19 +15,6 @@ return Object.assign(V,{hjul});
 })();
 MINI.bil=(()=>{
 const NAMES=['racer','brand','politi','is','grav'];
-const VB=(w,h,x)=>`<svg viewBox="0 0 ${w} ${h}">${x}</svg>`,inner=x=>x.replace(/<\/?svg[^>]*>/g,'');
-const HOUSE=c=>VB(200,220,`<path d="M24 96H176V214H24Z" fill="${c}"/><path d="M140 96H176V214H140Z" fill="#000" opacity=".12"/><path d="M4 104L100 14L196 104Z" fill="#8a4b5e"/><path d="M100 14L196 104H150Z" fill="#6f394b"/><path d="M84 214V158Q84 144 100 144T116 158V214Z" fill="#6b452b"/><path d="M40 116H72V146H40ZM128 116H160V146H128Z" fill="#fff3a8" stroke="#fff" stroke-width="6"/>`+at(0,-6,1,eyes(84,16,7)+line('M88 98Q100 108 112 98')));
-const PALM=VB(200,240,line('M96 234Q120 160 104 84','#b07a48',19)+['M104 84Q60 40 16 84Q60 74 104 84','M104 84Q70 14 34 22Q80 44 104 84','M104 84Q120 8 160 14Q124 44 104 84','M104 84Q160 44 192 88Q150 74 104 84'].map((d,i)=>`<path d="${d}" fill="${i%2?'#4fae3f':'#6fcf55'}" stroke="${i%2?'#4fae3f':'#6fcf55'}" stroke-width="9" stroke-linejoin="round"/>`).join('')+ball(94,94,11,11,'#8a5a36','#6b452b')+ball(116,96,11,11,'#8a5a36','#6b452b'));
-const FIR=VB(200,240,'<path d="M88 200H112V236H88Z" fill="#8a5a36"/><path d="M100 10L156 90H132L170 146H144L186 206H14L56 146H30L68 90H44Z" fill="#3f9a5a" stroke="#3f9a5a" stroke-width="8" stroke-linejoin="round"/><path d="M100 10L130 54Q116 48 108 58T84 56Q76 48 70 54Z" fill="#fff"/><path d="M50 116Q70 126 86 114T120 118T152 118L168 144Q140 134 124 146T84 142T34 142Z" fill="#fff"/>'+eyes(92,17,7)+line('M90 104Q100 113 110 104'));
-const LIGHT=VB(80,220,'<path d="M34 100H46V216H34Z" fill="#6b6f85"/><rect x="12" y="4" width="56" height="112" rx="16" fill="#40354b"/>'+E(40,28,13,13,'#5e3038')+E(40,60,13,13,'#6a5a2c')+E(40,92,13,13,'#2f5a38'));
-const BOX=VB(100,100,'<rect x="3" y="3" width="94" height="94" rx="9" fill="#d99a58"/><path d="M80 3H88Q97 3 97 12V88Q97 97 88 97H80Z" fill="#b87a3c"/><path d="M40 3H58V97H40Z" fill="#f2c98c"/>');
-const BALLS=wrap(inner(TREATS[3])),FLAG=VB(400,300,'<path d="M20 20H38V296H20ZM362 20H380V296H362Z" fill="#e5433d"/><path d="M10 20H390V84H10Z" fill="#fff"/>'+Array.from({length:24},(_,i)=>(i+(i/12|0))%2?'':`<path d="M${10+i%12*31.7} ${20+(i/12|0)*32}h31.7v32h-31.7Z" fill="#40354b"/>`).join('')+E(29,12,14,14,'#ffd83d')+E(371,12,14,14,'#ffd83d'));
-const ENV=[
- {sky:['#58bdf0','#d8f5fb'],far:'#a5dc8f',mid:'#7cc95f',near:'#55b146',road:'#747a92',tree:()=>TREE,tw:.72,pal:['#ffd9a0','#c4e6ff','#ffc2d6']},
- {sky:['#36b3ea','#ffeec4'],far:'#58c4dd',mid:'#f9e2a6',near:'#f2cb7c',road:'#9c8f86',tree:()=>PALM,tw:.84,pal:['#fff','#ffb0a0','#a8e6cf']},
- {sky:['#86c4ec','#f2fafe'],far:'#c6def0',mid:'#dcebf6',near:'#fff',road:'#8b9ab5',tree:()=>FIR,tw:.84,pal:['#e5786f','#7fb2e0','#f2c667']},
- {sky:['#1b2560','#7a6fc0'],far:'#414f8c',mid:'#34467a',near:'#2b5f5c',road:'#4a4d6b',tree:()=>TREE,tw:.72,night:1,pal:['#8a6fb8','#5f7fc4','#b86f8f']}
-];
 let cv,c,q=1,s=1,cache={},alive=false,ei=0,vi=0,dr=0,env,V,vn,driver,x,y,v,vy,air,rot,spin,cam,st,t0,pull,fin,items,deco,ps,clouds,sun,eng,idle,sq,spec,wheelA,ramps,smokeT,L=7000,horn=0;
 /* sprites tegnes én gang på et lærred, så telefonen ikke skal tegne SVG for hvert billede */
 function sp(key,svg,w){const id=key+'@'+Math.round(w*q);let o=cache[id];if(o)return o;const m=svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/),h=w*m[2]/m[1];o=cache[id]={w,h,ok:0,cv:document.createElement('canvas')};const pad=.12;o.pad=pad;const W2=Math.ceil(w*q*(1+2*pad)),H2=Math.ceil(h*q*(1+2*pad));o.cv.width=W2;o.cv.height=H2;

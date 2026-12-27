@@ -253,19 +253,20 @@ const GAMES=[
  {name:'Dyreorkestret',icon:at(30,-12,.72,pet('froe'))+'<path d="M34 112V162Q100 196 166 162V112Z" fill="#e5433d"/>'+line('M36 118L62 172L84 124L100 178L118 124L138 172L164 118','#ffd83d',6)+E(100,112,66,20,'#fff4e4')+line('M50 60L88 106M152 58L114 106','#b07a48',8)+E(88,106,9,8,'#ffd83d')+E(114,106,9,8,'#ffd83d')+line('M172 54V24L190 18V46','#6a4fd0',6)+E(166,55,9,7,'#6a4fd0')+E(184,48,9,7,'#6a4fd0')},
  {name:'Under havet',icon:line('M52 128Q18 134 24 168M72 142Q50 160 58 184M100 148V188M128 142Q150 160 142 184M148 128Q182 134 176 168','#8b5ae0',19)+ball(100,88,60,62,'#a87bf5','#8b5ae0')+eyes(88,24,11)+cheeks(112,40)+line('M86 116Q100 132 114 116')+[[170,40,10],[182,66,6],[28,44,8]].map(p=>E(p[0],p[1],p[2],p[2],'#fff')).join('')},
  {name:'Levende streger',icon:line('M20 150Q40 80 76 128T136 118Q170 104 158 62','#ff5f8f',34)+line('M24 146Q42 88 76 130','#ffa0bf',8)+eyes(56,16,8).replace(/^/,'<g transform="translate(56 0)">')+line('M92 72Q100 82 108 72')+line('M84 34L78 14M114 34L122 14','#ff5f8f',6)+'</g>'+line('M20 184Q60 168 100 184T180 180','#ffd83d',12)+E(40,50,16,16,'#58aef2')+eye(35,48,4)+eye(47,48,4)},
- {name:'Vælte-tårnet',icon:line('M22 190V18H168M22 60L64 18','#ffb02e',12)+line('M136 22V48','#40354b',5)+at(108,40,.28,pet('kat'))+'<path d="M82 156h84v34H82Z" fill="#c98a4b"/><path d="M94 122h66v34H94Z" fill="#58aef2"/><path d="M88 98Q124 82 158 98V122H88Z" fill="#ff7fb0"/>'+line('M84 158L164 188M164 158L84 188','#9a6338',5)+eyes(138,12,5).replace(/^/,'<g transform="translate(27 0)">')+'</g>'},
+ {name:'Vælte-tårnet',id:'taarn',ready:true,icon:line('M22 190V18H168M22 60L64 18','#ffb02e',12)+line('M136 22V48','#40354b',5)+at(108,40,.28,pet('kat'))+'<path d="M82 156h84v34H82Z" fill="#c98a4b"/><path d="M94 122h66v34H94Z" fill="#58aef2"/><path d="M88 98Q124 82 158 98V122H88Z" fill="#ff7fb0"/>'+line('M84 158L164 188M164 158L84 188','#9a6338',5)+eyes(138,12,5).replace(/^/,'<g transform="translate(27 0)">')+'</g>'},
  {name:'Godnat, dyr',icon:at(92,-4,.44,ball(100,100,90,90,'#fff6cf','#dccf98')+E(140,70,16,14,'#e9ddaa'))+'<path d="M8 66H24V178H8ZM176 96H192V178H176Z" fill="#a86b3c"/>'+E(58,112,40,22,'#fff')+at(16,38,.74,GUEST.mus.replaceAll('class="eye"','transform="matrix(1 0 0 .14 0 74)"'))+'<path d="M20 124Q100 104 180 124V166H20Z" fill="#5a78e0"/><path d="M20 124Q100 104 180 124V138Q100 118 20 138Z" fill="#fff"/>'+[[56,152],[98,146],[142,152]].map(p=>E(...p,7,7,'#ffd83d')).join('')},
  {name:'Rumraketten',icon:at(100,100,1,'<path d="M-20 66Q0 122 20 66Z" fill="#ffb02e"/><path d="M-10 66Q0 98 10 66Z" fill="#fff1a8"/><path d="M-34 24L-62 70L-26 62ZM34 24L62 70L26 62Z" fill="#e5433d"/><path d="M0 -92Q46 -46 32 66H-32Q-46 -46 0 -92Z" fill="#fff"/><path d="M0 -92Q46 -46 32 66H12Q28 -40 0 -92Z" fill="#d8e3f0"/><path d="M0 -92Q24 -68 33 -38H-33Q-24 -68 0 -92Z" fill="#e5433d"/><circle cy="4" r="25" fill="#3a8de0"/><circle cy="4" r="19" fill="#c9f0fb"/>'+at(-17,-15,.17,pet('kat')),24)+[[24,40],[44,150],[176,160]].map(p=>at(p[0]-12,p[1]-12,.12,TREATS[0])).join('')},
  {name:'Vrum!',id:'bil',ready:true,icon:()=>at(100,112,.62,BIL.racer.full('hund'))},
  {name:'Redningsbilerne',icon:()=>at(100,112,.62,BIL.brand.full('kat'))},
  {name:'Gravkoen',icon:()=>at(100,112,.62,BIL.grav.full('ko'))}
 ];
-function cell(){const c=W>H?5:3,q=GAMES.length/c,top=H*.03,h=(H-top*2)/q;return{c,h,top,w:W/c,s:Math.min(W/c,h)*.93}}
+const READY=()=>GAMES.filter(G=>G.ready);
+function cell(){const n=READY().length,c=W>H?(n<4?n:n<9?4:5):(n<4?1:n<9?2:3),q=Math.ceil(n/c),top=H*.03,h=(H-top*2)/q;return{c,h,top,w:W/c,s:Math.min(W/c,h)*.93}}
 function silence(){if(!ac)return;const o=out;o.gain.setTargetAtTime(0,ac.currentTime,.04);setTimeout(()=>o.disconnect(),300);out=ac.createGain();out.gain.value=.55;out.connect(comp);try{speechSynthesis.cancel()}catch(e){}}
 let picked=null;
 function openMenu(){
  if(menu)return;menu=true;silence();if(cur){cur.leave();cur=null;game.classList.remove('mini')}if(party)endParty();parts=[];game.classList.add('menu');
- cards=GAMES.map((G,i)=>({G,i,t:now+i*.05,j:-9,d:el('m',BUBBLE.replace('@',`<g class="${G.ready?'':'soon'}">${typeof G.icon=='function'?G.icon():G.icon}</g>`).replace('</svg>',`<circle cx="164" cy="166" r="21" fill="${G.ready?'#ff6a4d':'#7a8aa8'}"/><text x="164" y="175" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="25" fill="#fff">${i+1}</text></svg>`))}));
+ cards=READY().map((G,i)=>({G,i,t:now+i*.05,j:-9,d:el('m',BUBBLE.replace('@',`<g class="${G.ready?'':'soon'}">${typeof G.icon=='function'?G.icon():G.icon}</g>`))}));
  for(const c of cards){size(c.d,cell().s);c.d.style.visibility='hidden'}
  [523,659,784].forEach((h,i)=>note(h,.05+i*.08));
 }
@@ -277,7 +278,7 @@ function tapMenu(x,y){
 }
 function frameMenu(){
  const k=cell();for(const c of cards){const a=Math.max(0,now-c.t),z=a<.45?1-Math.pow(1-a/.45,3)+Math.sin(a/.45*Math.PI)*.15:1,q=now-c.j,g=q<.8?Math.sin(q*24)*.12*(1-q/.8):0,up=picked?Math.pow(now-picked,2)*H*2.6:0;
-  c.x=(c.i%k.c+.5)*k.w+Math.sin(now*.9+c.i*2)*k.s*.02;c.y=k.top+((c.i/k.c|0)+.5)*k.h+Math.sin(now*1.3+c.i*1.7)*k.s*.025;
+  const rest=READY().length-(c.i/k.c|0)*k.c;c.x=(c.i%k.c+.5+(rest<k.c?(k.c-rest)/2:0))*k.w+Math.sin(now*.9+c.i*2)*k.s*.02;c.y=k.top+((c.i/k.c|0)+.5)*k.h+Math.sin(now*1.3+c.i*1.7)*k.s*.025;
   c.d.style.visibility=a>0?'visible':'hidden';const w=Math.sin(now*2+c.i)*.015+g;put(c.d,c.x,c.y-up,k.s,k.s,z*(1+w),z*(1-w),Math.sin(now*.8+c.i)*.05)}
 }
 
@@ -374,7 +375,9 @@ addEventListener('resize',layout);
 layout();[.1,.22,.34,.47,.6,.72,.84,.95,1.05].forEach(newBubble);requestAnimationFrame(frame);
 if(/github\.io$/.test(location.hostname))navigator.serviceWorker?.register('sw.js').catch(()=>{});
 </script>
+<script src="games/lib.js"></script>
 <script src="games/badetid.js"></script>
 <script src="games/vrum.js"></script>
+<script src="games/taarn.js"></script>
 </body>
 </html>
