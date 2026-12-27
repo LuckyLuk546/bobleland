@@ -53,7 +53,7 @@ function frame(dt){
  // falder ned i puderne
  if(st=='fald'||st=='ryd'){const pu=K.sp('pude',PUDE,u*.8);for(let i=0;i<7;i++)K.dw(pu,W*(.1+i*.135),gnd+cam+(i%2?10:-6)+(st=='ryd'?a*a*H*.8:H*.5*(1-ease(a/.35))),.5,1,Math.sin(i*3)*.15);
   for(const b of tower){if(st=='fald'){b.vy+=H*2.2*dt;b.X+=b.vx*dt;b.Y+=b.vy*dt;b.r+=b.vr*dt;const fl=gnd-u*.18;if(b.Y>fl&&b.vy>0){if(b.vy>H*.4)LYT.dunk(R(.8,1.6));b.Y=fl;b.vy*=-.42;b.vx*=.6;b.vr*=.5}b.X=clamp(b.X,b.w*.4,W-b.w*.4)}else b.Y+=dt*H*(1+a*3);K.dw(K.sp(b.k,T[b.k],b.w),b.X,b.Y+cam,.5,.5,b.r)}
-  K.konfetti();if(st=='fald'&&a>5.5){st='ryd';t0=now}if(st=='ryd'&&a>.9)runde();
+  K.konfetti();if(st=='fald'&&now-t0>5.5){st='ryd';t0=now}if(st=='ryd'&&now-t0>.9)runde();
   KEYS.slice(0,5).forEach((k,i)=>K.pet(k,W*(.1+i*.2),H+u*.06-Math.abs(Math.sin(now*5+i))*u*.18+(st=='ryd'?a*H*.4:H*.3*(1-ease(a/.6))),u*.4))}
  // krog og ting
  const it=hang;c.strokeStyle='#40354b';c.lineWidth=u*.025;const sw=Math.sin(now*1.5-.9)*.12;c.save();c.translate(hx,H*.05);c.rotate(-sw*.5);c.beginPath();c.moveTo(0,0);c.lineTo(0,hy-H*.05);c.stroke();c.translate(0,hy-H*.05);K.dot(0,0,u*.05,'#e5433d');

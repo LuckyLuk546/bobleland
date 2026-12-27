@@ -42,7 +42,7 @@ function frame(dt){
   const inT=wait.some(q=>q.i<N-1&&x>TA(q.i)-20&&x<TA(q.i)+TL+260);if(!go&&(d<150||inT))v=Math.max(v,Math.min(inT?200:70,lim));
   if(d<3){v=0;x=nx?ST(nx.i):BY;if(nx){to('ind');nx.st=1;nx.t=now;(SAY[nx.k]||FX[nx.k])();for(const f of[1047,1319])note(f,.1,.5,.2)}else{to('by');LYT.fest();floejt();burst(W/2,H*.4,40,COL,2)}}}
  if(st=='ind'){v=0;const q=wait.find(q=>q.st==1);if(a>.9&&!q.j){q.j=1;FX.boing()}if(a>1.75){q.st=2;riders.push(q.k);LYT.dunk(1.4);LYT.op();K.puff(SX(x-(q.i+1)*132-14),gy-90*s,12,COL,1);speak(PETS[q.k]?PETS[q.k].name:({kanin:'Kanin',mus:'Mus',kylling:'Kylling'})[q.k]);to('koer');idle=1}}
- if(st=='by'&&a>7.5){to('ud');floejt()}if(st=='ud'){v+=260*dt;if(a>3.2){runde++;begynd();return}}
+ if(st=='by'&&now-t0>7.5){to('ud');floejt()}if(st=='ud'){v+=260*dt;if(a>3.2){runde++;begynd();return}}
  const px=x;x+=v*dt;wheel+=(x-px)/31;chuf+=x-px;if(chuf>44){chuf=0;hiss(0,.09,500+v,.2+v*.0003);voice({f:[[0,95],[.06,60]],len:.08,filt:400,vol:.3});roeg(1)}
  seg=segAt(x);const q1=st=='ind'&&wait.find(q=>q.st==1),tgt=q1?x-(q1.i+1)*132-14-W*.42/s:st=='by'?x-300+Math.sin(a*.8)*230-W*.5/s:x-W*(W>H?.55:.64)/s;const pc=cam;cam+=(tgt-cam)*Math.min(1,dt*(st=='ud'?0:3.5));
  for(const p of K.ps)if(p.wx)p.x-=(cam-pc)*s;
