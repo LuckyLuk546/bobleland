@@ -258,7 +258,7 @@ const GAMES=[
  {name:'Rumraketten',id:'raket',ready:true,icon:at(100,100,1,'<path d="M-20 66Q0 122 20 66Z" fill="#ffb02e"/><path d="M-10 66Q0 98 10 66Z" fill="#fff1a8"/><path d="M-34 24L-62 70L-26 62ZM34 24L62 70L26 62Z" fill="#e5433d"/><path d="M0 -92Q46 -46 32 66H-32Q-46 -46 0 -92Z" fill="#fff"/><path d="M0 -92Q46 -46 32 66H12Q28 -40 0 -92Z" fill="#d8e3f0"/><path d="M0 -92Q24 -68 33 -38H-33Q-24 -68 0 -92Z" fill="#e5433d"/><circle cy="4" r="25" fill="#3a8de0"/><circle cy="4" r="19" fill="#c9f0fb"/>'+at(-17,-15,.17,pet('kat')),24)+[[24,40],[44,150],[176,160]].map(p=>at(p[0]-12,p[1]-12,.12,TREATS[0])).join('')},
  {name:'Vrum!',id:'bil',ready:true,icon:()=>at(100,112,.62,BIL.racer.full('hund'))},
  {name:'Redningsbilerne',id:'redning',ready:true,icon:()=>at(100,112,.62,BIL.brand.full('kat'))},
- {name:'Gravkoen',icon:()=>at(100,112,.62,BIL.grav.full('ko'))}
+ {name:'Gravkoen',id:'grav',ready:true,icon:()=>at(100,112,.62,BIL.grav.full('ko'))}
 ];
 const READY=()=>GAMES.filter(G=>G.ready);
 function cell(){const n=READY().length,c=W>H?(n<4?n:n<9?4:5):(n<4?1:n<9?2:3),q=Math.ceil(n/c),top=H*.03,h=(H-top*2)/q;return{c,h,top,w:W/c,s:Math.min(W/c,h)*.93}}
@@ -389,5 +389,6 @@ if(/github\.io$/.test(location.hostname))navigator.serviceWorker?.register('sw.j
 <script src="games/mums.js"></script>
 <script src="games/hav.js"></script>
 <script src="games/skoer.js"></script>
+<script src="games/grav.js"></script>
 </body>
 </html>
